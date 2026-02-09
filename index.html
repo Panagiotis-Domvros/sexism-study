@@ -16,43 +16,39 @@
 
     <div class="max-w-md mx-auto bg-white rounded-2xl shadow-xl overflow-hidden mt-4 pb-8">
         <div class="bg-indigo-700 p-6 text-white text-center">
-            <h1 class="font-bold text-lg uppercase tracking-wider">Ημερολόγιο Παρατήρησης Σεξισμού στην Ελληνική Γλώσσα</h1>
-            <p class="text-xs text-indigo-200 mt-1">Εργαστήριο Δεξιοτήτων 2026 (Παναγιώτης Δόμβρος)</p>
+            <h1 class="font-bold text-lg uppercase tracking-wider">Ημερολόγιο Παρατήρησης</h1>
+            <p class="text-xs text-indigo-200 mt-1">Εργαστήριο Δεξιοτήτων 2026</p>
         </div>
 
         <form id="surveyForm" class="p-6">
-            
             <div id="step1" class="step active mt-4 text-center">
                 <label class="block mb-4 font-bold text-slate-700 text-lg">Αναγνωριστικό Ερευνητή (ID):</label>
                 <input type="text" name="ID" id="inputID" required class="w-full border-2 p-4 rounded-xl mb-6 text-center outline-none focus:border-indigo-500" placeholder="π.χ. ΜΑΘ-01">
-                <button type="button" onclick="nextStep(2)" class="w-full bg-indigo-600 text-white p-4 rounded-xl font-bold shadow-lg transition">Έναρξη</button>
+                <button type="button" onclick="nextStep(2)" class="w-full bg-indigo-600 text-white p-4 rounded-xl font-bold shadow-lg">Επόμενο</button>
             </div>
 
             <div id="step2" class="step mt-4">
                 <h2 class="text-xl font-bold mb-6 border-b pb-2 text-indigo-900">Προφίλ Ερωτώμενου</h2>
-                
                 <label class="block mb-2 font-bold text-slate-600">Ηλικιακή Ομάδα (AgeGroup):</label>
                 <select name="AgeGroup" required class="w-full border-2 p-4 rounded-xl mb-6 bg-white outline-none">
                     <option value="" disabled selected>Επιλέξτε...</option>
-                    <option value="12-15">12-15 (Έφηβος/η)</option>
-                    <option value="30-50">30-50 (Ενήλικας)</option>
-                    <option value="50+">50+ (Ενήλικας)</option>
+                    <option value="12-15">12-15</option>
+                    <option value="30-50">30-50</option>
+                    <option value="50+">50+</option>
                 </select>
-
                 <label class="block mb-2 font-bold text-slate-600">Φύλο (Gender):</label>
                 <select name="Gender" required class="w-full border-2 p-4 rounded-xl mb-10 bg-white outline-none">
                     <option value="" disabled selected>Επιλέξτε...</option>
                     <option value="Άνδρας">♂️ Άνδρας</option>
                     <option value="Γυναίκα">♀️ Γυναίκα</option>
-                    <option value="Άλλο">Άλλο / Δεν απαντώ</option>
+                    <option value="Άλλο">Άλλο</option>
                 </select>
                 <button type="button" onclick="nextStep(3)" class="w-full bg-indigo-600 text-white p-4 rounded-xl font-bold">Επόμενο</button>
             </div>
 
             <div id="step3" class="step mt-4">
-                
                 <div class="mb-8">
-                    <p class="font-bold text-slate-700 mb-4">1. Το "γενικό αρσενικό" (π.χ. οι μαθητές) συμπεριλαμβάνει όλους;</p>
+                    <p class="font-bold text-slate-700 mb-4">1. Το "γενικό αρσενικό" συμπεριλαμβάνει όλους;</p>
                     <div class="grid grid-cols-2 gap-4">
                         <button type="button" onclick="setVal('Q1', 'Ναι', this)" class="q-btn-1 p-4 border-2 border-slate-200 rounded-xl font-bold bg-white">ΝΑΙ</button>
                         <button type="button" onclick="setVal('Q1', 'Όχι', this)" class="q-btn-1 p-4 border-2 border-slate-200 rounded-xl font-bold bg-white">ΟΧΙ</button>
@@ -60,33 +56,11 @@
                     <input type="hidden" name="Q1" id="Q1_val" required>
                 </div>
 
-                <div class="mb-8">
-                    <p class="font-bold text-slate-700 mb-4">2. Η φράση "κλαις σαν κοριτσάκι" είναι προσβλητική;</p>
-                    <div class="grid grid-cols-2 gap-4">
-                        <button type="button" onclick="setVal('Q2', 'Ναι', this)" class="q-btn-2 p-4 border-2 border-slate-200 rounded-xl font-bold bg-white">ΝΑΙ</button>
-                        <button type="button" onclick="setVal('Q2', 'Όχι', this)" class="q-btn-2 p-4 border-2 border-slate-200 rounded-xl font-bold bg-white">ΟΧΙ</button>
-                    </div>
-                    <input type="hidden" name="Q2" id="Q2_val" required>
-                </div>
-
-                <div class="mb-8">
-                    <p class="font-bold text-slate-700 mb-4">3. Πιστεύεις ότι η γλώσσα επηρεάζει την ισότητα;</p>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="setVal('Q3', 'Ναι', this)" class="q-btn-3 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-sm">ΝΑΙ</button>
-                        <button type="button" onclick="setVal('Q3', 'Όχι', this)" class="q-btn-3 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-sm">ΟΧΙ</button>
-                        <button type="button" onclick="setVal('Q3', 'Ίσως', this)" class="q-btn-3 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-sm">ΙΣΩΣ</button>
-                    </div>
-                    <input type="hidden" name="Q3" id="Q3_val" required>
-                </div>
-
-                <div class="mb-8">
-                    <p class="font-bold text-slate-700 mb-4">4. Βλέπεις συχνά στερεότυπα στις διαφημίσεις;</p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="setVal('Q4', 'Πολύ συχνά', this)" class="q-btn-4 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-xs">ΣΥΧΝΑ</button>
-                        <button type="button" onclick="setVal('Q4', 'Σπάνια', this)" class="q-btn-4 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-xs">ΣΠΑΝΙΑ</button>
-                    </div>
-                    <input type="hidden" name="Q4" id="Q4_val" required>
-                </div>
+                <div class="mb-8"><p class="font-bold text-slate-700 mb-4">2. Η φράση "κλαις σαν κοριτσάκι" είναι προσβλητική;</p><div class="grid grid-cols-2 gap-4"><button type="button" onclick="setVal('Q2','Ναι',this)" class="q-btn-2 p-4 border-2 border-slate-200 rounded-xl font-bold bg-white">ΝΑΙ</button><button type="button" onclick="setVal('Q2','Όχι',this)" class="q-btn-2 p-4 border-2 border-slate-200 rounded-xl font-bold bg-white">ΟΧΙ</button></div><input type="hidden" name="Q2" id="Q2_val" required></div>
+                
+                <div class="mb-8"><p class="font-bold text-slate-700 mb-4">3. Η γλώσσα επηρεάζει την ισότητα;</p><div class="grid grid-cols-3 gap-2"><button type="button" onclick="setVal('Q3','Ναι',this)" class="q-btn-3 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-xs">ΝΑΙ</button><button type="button" onclick="setVal('Q3','Όχι',this)" class="q-btn-3 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-xs">ΟΧΙ</button><button type="button" onclick="setVal('Q3','Ίσως',this)" class="q-btn-3 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-xs">ΙΣΩΣ</button></div><input type="hidden" name="Q3" id="Q3_val" required></div>
+                
+                <div class="mb-8"><p class="font-bold text-slate-700 mb-4">4. Υπάρχουν στερεότυπα στις διαφημίσεις;</p><div class="grid grid-cols-2 gap-2"><button type="button" onclick="setVal('Q4','Συχνά',this)" class="q-btn-4 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-xs">ΣΥΧΝΑ</button><button type="button" onclick="setVal('Q4','Σπάνια',this)" class="q-btn-4 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-xs">ΣΠΑΝΙΑ</button></div><input type="hidden" name="Q4" id="Q4_val" required></div>
 
                 <div class="mb-8">
                     <p class="font-bold text-slate-700 mb-4">5. Πόσο φυσικό σου ακούγεται το "η βουλεύτρια";</p>
@@ -98,38 +72,19 @@
                     <input type="hidden" name="Q5" id="Q5_val" required>
                 </div>
 
-                <div class="mb-8">
-                    <p class="font-bold text-slate-700 mb-4">6. Έχεις διορθώσει ποτέ κάποιον για σεξιστική έκφραση;</p>
-                    <div class="grid grid-cols-2 gap-4">
-                        <button type="button" onclick="setVal('Q6', 'Ναι', this)" class="q-btn-6 p-4 border-2 border-slate-200 rounded-xl font-bold bg-white text-center">ΝΑΙ</button>
-                        <button type="button" onclick="setVal('Q6', 'Όχι', this)" class="q-btn-6 p-4 border-2 border-slate-200 rounded-xl font-bold bg-white text-center">ΟΧΙ</button>
-                    </div>
-                    <input type="hidden" name="Q6" id="Q6_val" required>
-                </div>
+                <div class="mb-8"><p class="font-bold text-slate-700 mb-4">6. Διορθώνεις σεξιστικές εκφράσεις;</p><div class="grid grid-cols-2 gap-4"><button type="button" onclick="setVal('Q6','Ναι',this)" class="q-btn-6 p-4 border-2 border-slate-200 rounded-xl font-bold bg-white">ΝΑΙ</button><button type="button" onclick="setVal('Q6','Όχι',this)" class="q-btn-6 p-4 border-2 border-slate-200 rounded-xl font-bold bg-white">ΟΧΙ</button></div><input type="hidden" name="Q6" id="Q6_val" required></div>
+                
+                <div class="mb-10"><p class="font-bold text-slate-700 mb-4">7. Να διδάσκεται η συμπεριληπτική γλώσσα;</p><div class="grid grid-cols-3 gap-2"><button type="button" onclick="setVal('Q7','Ναι',this)" class="q-btn-7 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-xs">ΝΑΙ</button><button type="button" onclick="setVal('Q7','Όχι',this)" class="q-btn-7 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-xs">ΟΧΙ</button><button type="button" onclick="setVal('Q7','Δεν ξέρω',this)" class="q-btn-7 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-xs">ΔΕΝ ΞΕΡΩ</button></div><input type="hidden" name="Q7" id="Q7_val" required></div>
 
-                <div class="mb-10">
-                    <p class="font-bold text-slate-700 mb-4">7. Πρέπει το σχολείο να διδάσκει συμπεριληπτική γλώσσα;</p>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="setVal('Q7', 'Ναι', this)" class="q-btn-7 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-sm text-center">ΝΑΙ</button>
-                        <button type="button" onclick="setVal('Q7', 'Όχι', this)" class="q-btn-7 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-sm text-center">ΟΧΙ</button>
-                        <button type="button" onclick="setVal('Q7', 'Δεν ξέρω', this)" class="q-btn-7 p-3 border-2 border-slate-200 rounded-xl font-bold bg-white text-sm text-center">ΔΕΝ ΞΕΡΩ</button>
-                    </div>
-                    <input type="hidden" name="Q7" id="Q7_val" required>
-                </div>
-
-                <button type="submit" id="submitBtn" class="w-full bg-green-600 text-white p-5 rounded-xl font-bold text-xl shadow-lg active:scale-95 transition">ΥΠΟΒΟΛΗ</button>
+                <button type="submit" id="submitBtn" class="w-full bg-green-600 text-white p-5 rounded-xl font-bold text-xl shadow-lg">ΥΠΟΒΟΛΗ</button>
             </div>
         </form>
 
-        <div id="successMsg" class="hidden p-12 text-center">
-            <h2 class="text-2xl font-black text-slate-800">✅ ΟΛΟΚΛΗΡΩΘΗΚΕ!</h2>
-            <p class="text-slate-500 mt-2">Ευχαριστούμε για τη συμμετοχή.</p>
-            <button onclick="location.reload()" class="mt-8 bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold">Νέα Καταχώρηση</button>
-        </div>
+        <div id="successMsg" class="hidden p-12 text-center text-green-600 font-bold text-2xl">✅ Ολοκληρώθηκε!</div>
     </div>
 
     <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycby_cdPMpm1YqY5FYCt5Y3XZUeTVjKIJWYB_cJQJuRUY8ZwD-p2olruRrtHUUHDGdBz3xA/exec';
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwOaGLr7P-ne3accrhXoVBCtOgPFFBo4hatNjdt3OaSmYjeQd3B-iyjCIOVteXj1RauRA/exec';
         
         function nextStep(n) {
             if(n===2 && !document.getElementById('inputID').value) return alert("Εισάγετε ID");
@@ -140,26 +95,20 @@
 
         function setVal(q, v, btn) {
             document.getElementById(q + '_val').value = v;
-            const qNum = q.substring(1);
-            document.querySelectorAll('.q-btn-' + qNum).forEach(b => b.classList.remove('selected'));
+            document.querySelectorAll('.q-btn-' + q.substring(1)).forEach(b => b.classList.remove('selected'));
             btn.classList.add('selected');
         }
 
-        const form = document.getElementById('surveyForm');
-        form.addEventListener('submit', e => {
+        document.getElementById('surveyForm').addEventListener('submit', e => {
             e.preventDefault();
             const btn = document.getElementById('submitBtn');
             btn.disabled = true; btn.innerText = "Αποστολή...";
-
-            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-                .then(r => {
-                    form.classList.add('hidden');
-                    document.getElementById('successMsg').classList.remove('hidden');
+            fetch(scriptURL, { method: 'POST', body: new FormData(e.target)})
+                .then(r => { 
+                    document.getElementById('surveyForm').classList.add('hidden'); 
+                    document.getElementById('successMsg').classList.remove('hidden'); 
                 })
-                .catch(err => {
-                    alert("Σφάλμα!");
-                    btn.disabled = false; btn.innerText = "ΥΠΟΒΟΛΗ";
-                });
+                .catch(err => { alert("Σφάλμα!"); btn.disabled = false; btn.innerText = "ΥΠΟΒΟΛΗ"; });
         });
     </script>
 </body>
